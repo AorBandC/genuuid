@@ -1,0 +1,17 @@
+[package]
+name = "genuuid"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Ren Dong <rendongetz@gmail.com>"]
+rust-version = "1.85.0"
+
+[dependencies]
+anyhow = "~1.0.99"
+clap = { version = "~4.5.45", features = ["derive"] }
+mimalloc = { version = "~0.1.47", features = ["secure"] }
+uuid = { version = "~1.18.0", features = ["v7", "v4"] }
+
+[profile.release]
+opt-level = "s"
+incremental = false
